@@ -1,14 +1,17 @@
-export type QRType = 'url' | 'text' | 'wifi' | 'email' | 'phone' | 'sms' | 'contact' | 'whatsapp' | 'location';
+export type QRType = 'url' | 'text' | 'wifi' | 'email' | 'phone' | 'sms' | 'contact' | 'whatsapp' | 'location' | 'barcode';
 
-export interface Entry { id: string; kind: 'scanned' | 'generated'; type: QRType; content: string; ts: number }
+export interface Entry { id: string; kind: 'scanned' | 'generated'; type: QRType; content: string; ts: number; format?: string }
 
 export const TYPE_LABEL: Record<QRType, string> = {
   url: 'Website', text: 'Text', wifi: 'Wi-Fi', email: 'Email', phone: 'Phone', sms: 'SMS',
-  contact: 'Contact', whatsapp: 'WhatsApp', location: 'Location',
+  contact: 'Contact', whatsapp: 'WhatsApp', location: 'Location', barcode: 'Barcode',
 };
 
-export function detectType(s: string): QRType {
+export const prettyFormat = (f?: string) => (f ? f.replace(/_/g, ' ') : '');
+
+export function detectType(s: string, format?: string): QRType {
   const t = s.trim();
+  if (format && !/QR/i.test(format)) return 'barcode';
   if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(t)) return 'whatsapp';
   if (/^https?:\/\//i.test(t)) return 'url';
   if (/^WIFI:/i.test(t)) return 'wifi';
@@ -61,7 +64,8 @@ export function summary(c: string, t: QRType): string {
   }
 }
 
-export function details(c: string, t: QRType): string {
+export function details(c: string, t: QRType, format?: string): string {
+  if (t === 'barcode') return `Format: ${prettyFormat(format) || 'Barcode'}\nValue: ${c}`;
   if (t === 'wifi') {
     const w = parseWifi(c);
     return `Network: ${w.ssid}\nSecurity: ${w.security === 'nopass' ? 'Open' : w.security}\nPassword: ${w.password || '(none)'}${w.hidden ? '\nHidden network' : ''}`;
@@ -83,6 +87,7 @@ export function actionsFor(c: string, t: QRType): Action[] {
     case 'email': return [{ label: 'Send email', href: c.trim() }];
     case 'sms': { const s = parseSms(c); return [{ label: 'Send SMS', href: `sms:${s.number}${s.message ? '?body=' + encodeURIComponent(s.message) : ''}` }]; }
     case 'location': return [{ label: 'Open in Maps', href: 'https://www.google.com/maps?q=' + encodeURIComponent(c.replace(/^geo:/i, '').split('?')[0]), external: true }];
+    case 'barcode': return [{ label: 'Search this code online', href: 'https://www.google.com/search?q=' + encodeURIComponent(c), external: true }];
     case 'contact': return [{ label: 'Save contact', href: 'data:text/vcard;charset=utf-8,' + encodeURIComponent(c), download: 'contact.vcf' }];
     default: return [];
   }
@@ -94,7 +99,8 @@ export interface Form { fields: Field[]; build: (v: Record<string, string>) => s
 
 const need = (v: Record<string, string>, ...keys: string[]) => keys.every((k) => (v[k] || '').trim());
 
-export const FORMS: Record<QRType, Form> = {
+export type FormType = Exclude<QRType, 'barcode'>;
+export const FORMS: Record<FormType, Form> = {
   url: {
     fields: [{ key: 'url', label: 'Website address', type: 'url', placeholder: 'example.com', required: true, mode: 'url' }],
     build: (v) => (need(v, 'url') ? (/^[a-z][a-z0-9+.-]*:\/\//i.test(v.url.trim()) ? v.url.trim() : 'https://' + v.url.trim()) : ''),

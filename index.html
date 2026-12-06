@@ -3,27 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>QR Studio</title>
-    <meta name="description" content="Scan and create QR codes. Works on your device, no account needed." />
+    <!--seo-->
+    <title>SIKANA: QR Code Scanner, Generator and Barcode Tools</title>
+    <meta name="description" content="Scan QR codes and barcodes, create your own, and track them. Free, private, no account needed to scan." />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:site_name" content="SIKANA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SIKANA: QR Code Scanner, Generator and Barcode Tools" />
+    <meta property="og:description" content="Scan QR codes and barcodes, create your own, and track them. Free, private, no account needed to scan." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/icons/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <!--/seo-->
     <meta name="theme-color" content="#F7F8FC" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" type="image/png" href="icons/favicon-64.png" />
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="google-site-verification" content="__GSC__" />
+    <meta name="msvalidate.01" content="__BING__" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="QR Studio" />
+    <meta name="apple-mobile-web-app-title" content="SIKANA" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <script>
-      // Apply saved theme before first paint to avoid a flash.
       try {
         var p = localStorage.getItem('qrstudio.theme') || 'system';
-        var dark = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) document.documentElement.classList.add('dark');
+        if (p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

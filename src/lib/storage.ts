@@ -12,10 +12,10 @@ function write(e: Entry[]) { try { localStorage.setItem(KEY, JSON.stringify(e));
 export function useHistory() {
   const [items, setItems] = useState<Entry[]>(read);
   const commit = useCallback((next: Entry[]) => { write(next); setItems(next); }, []);
-  const add = useCallback((kind: Entry['kind'], type: QRType, content: string) => {
+  const add = useCallback((kind: Entry['kind'], type: QRType, content: string, format?: string) => {
     const cur = read();
     if (cur[0] && cur[0].kind === kind && cur[0].content === content) return cur[0];
-    const e: Entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind, type, content, ts: Date.now() };
+    const e: Entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind, type, content, format, ts: Date.now() };
     commit([e, ...cur].slice(0, MAX));
     return e;
   }, [commit]);

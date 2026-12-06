@@ -25,3 +25,9 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .sheet-in { animation: sheet-in .22s ease-out; }
 .scanline { animation: scanline 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+}

@@ -1,0 +1,6 @@
+# Netlify / Cloudflare Pages: client-rendered routes use the app shell. Unknown URLs get 404.html.
+/app      /shell.html  200
+/app/*    /shell.html  200
+/login    /shell.html  200
+/signup   /shell.html  200
+/reset    /shell.html  200

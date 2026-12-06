@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/app", "destination": "/shell.html" },
+    { "source": "/app/:path*", "destination": "/shell.html" },
+    { "source": "/login", "destination": "/shell.html" },
+    { "source": "/signup", "destination": "/shell.html" },
+    { "source": "/reset", "destination": "/shell.html" }
+  ]
+}

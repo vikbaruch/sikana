@@ -65,10 +65,10 @@ export default function Settings() {
           {profile ? (
             <>
               <div className="relative flex h-32 w-32 items-center justify-center overflow-hidden rounded-[16px] border border-line bg-surface">
-                {profile.avatar || avatarPreview ? (
+                {avatarPreview ? (
                   <img
-                    src={profile.avatar || avatarPreview}
-                    alt={`${profile.display_name || "SiKANA Account"} profile`}
+                    src={avatarPreview}
+                    alt={`${profile?.display_name || "SiKANA Account"} profile`}
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -76,7 +76,7 @@ export default function Settings() {
                     className="text-3xl font-bold uppercase text-muted"
                     aria-label="Profile initials"
                   >
-                    {(profile.display_name || profile.email || "?")
+                    {(profile?.display_name || profile?.email || "?")
                       .trim()
                       .split(/\s+/)
                       .filter(Boolean)
@@ -138,7 +138,7 @@ export default function Settings() {
                 <input
                   id="email"
                   className="input"
-                  value={profile?.email}
+                  value={profile.email ?? ""}
                   disabled
                 />
               </div>
